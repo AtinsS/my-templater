@@ -1,6 +1,6 @@
 // background.ts
 import { templateStorage } from "~lib/helpers"
-import type { Template } from "~types/types"
+import { DEFAULT_WORKSPACE_ID, type Template } from "~types/types"
 
 const MENU_ID = "save-selection-as-snippet"
 
@@ -48,7 +48,8 @@ chrome.contextMenus.onClicked.addListener(async (info) => {
     const newTemplate: Template = {
       id: crypto.randomUUID(),
       title: selectedText,
-      template: selectedText
+      template: selectedText,
+      workspaceId: DEFAULT_WORKSPACE_ID
     }
 
     await templateStorage.set("templates", [newTemplate, ...templates])

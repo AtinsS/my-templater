@@ -1,6 +1,22 @@
 import { Storage } from "@plasmohq/storage"
 
-import type { Template } from "~types/types"
+import {
+  DEFAULT_WORKSPACE,
+  DEFAULT_WORKSPACE_ID,
+  type Template,
+  type Workspace
+} from "~types/types"
+
+export function getTemplateWorkspaceId(t: Template): string {
+  return t.workspaceId ?? DEFAULT_WORKSPACE_ID
+}
+
+export function filterTemplatesByWorkspace(
+  templates: Template[],
+  workspaceId: string
+): Template[] {
+  return templates.filter((t) => getTemplateWorkspaceId(t) === workspaceId)
+}
 
 // фильтрация
 export function filterTemplates(
@@ -13,6 +29,24 @@ export function filterTemplates(
     (t) =>
       t.title.toLowerCase().includes(q) || t.template.toLowerCase().includes(q)
   )
+}
+
+export function ensureDefaultWorkspace(workspaces: Workspace[]): Workspace[] {
+  const hasDefault = workspaces.some((w) => w.id === DEFAULT_WORKSPACE_ID)
+  if (!hasDefault) return [DEFAULT_WORKSPACE, ...workspaces]
+  return [
+    DEFAULT_WORKSPACE,
+    ...workspaces.filter((w) => w.id !== DEFAULT_WORKSPACE_ID)
+  ]
+}
+
+export function resolveWorkspaceId(
+  workspaces: Workspace[],
+  workspaceId: string
+): string {
+  return workspaces.some((w) => w.id === workspaceId)
+    ? workspaceId
+    : DEFAULT_WORKSPACE_ID
 }
 
 /**

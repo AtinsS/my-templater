@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest"
-import { filterTemplates } from "~lib/helpers"
-import { makeSearchableSet, makeTemplates } from "./factory"
+import {
+  ensureDefaultWorkspace,
+  filterTemplates,
+  filterTemplatesByWorkspace,
+  getTemplateWorkspaceId,
+  resolveWorkspaceId
+} from "~lib/helpers"
+import { DEFAULT_WORKSPACE, DEFAULT_WORKSPACE_ID } from "~types/types"
+import { makeSearchableSet, makeTemplate, makeTemplates } from "./factory"
 
 /**
  * Unit-тесты чистой функции на нагрузке 50 и 100 записей.
@@ -55,5 +62,40 @@ describe("filterTemplates", () => {
     const snapshot = items.map((t) => t.id)
     filterTemplates(items, "шаблон 1")
     expect(items.map((t) => t.id)).toEqual(snapshot)
+  })
+})
+
+describe("workspaces helpers", () => {
+  it("шаблон без workspaceId считается дефолтным", () => {
+    expect(getTemplateWorkspaceId(makeTemplate(1))).toBe(DEFAULT_WORKSPACE_ID)
+  })
+
+  it("filterTemplatesByWorkspace отбирает только шаблоны нужного пространства", () => {
+    const items = [
+      makeTemplate(1),
+      { ...makeTemplate(2), workspaceId: "work" },
+      { ...makeTemplate(3), workspaceId: "work" }
+    ]
+    expect(filterTemplatesByWorkspace(items, DEFAULT_WORKSPACE_ID)).toHaveLength(
+      1
+    )
+    expect(filterTemplatesByWorkspace(items, "work")).toHaveLength(2)
+  })
+
+  it("ensureDefaultWorkspace всегда ставит дефолтное пространство первым", () => {
+    const custom = { id: "work", name: "Работа" }
+    expect(ensureDefaultWorkspace([custom])).toEqual([
+      DEFAULT_WORKSPACE,
+      custom
+    ])
+    expect(
+      ensureDefaultWorkspace([custom, { id: DEFAULT_WORKSPACE_ID, name: "Другое" }])
+    ).toEqual([DEFAULT_WORKSPACE, custom])
+  })
+
+  it("resolveWorkspaceId откатывается к default для несуществующего id", () => {
+    const list = [DEFAULT_WORKSPACE, { id: "work", name: "Работа" }]
+    expect(resolveWorkspaceId(list, "work")).toBe("work")
+    expect(resolveWorkspaceId(list, "deleted-id")).toBe(DEFAULT_WORKSPACE_ID)
   })
 })

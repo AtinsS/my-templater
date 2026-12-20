@@ -607,3 +607,133 @@ body {
         color: rgba(120, 110, 209, 0.5);
     }
 }
+
+/* ── Workspaces ─────────────────────────────────────── */
+.ws-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 16px 12px;
+    flex-shrink: 0;
+}
+
+.ws-tabs {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.ws-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.ws-tab {
+    padding: 5px 10px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text-dim);
+    font-size: 12px;
+    font-weight: 500;
+    font-family: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.ws-tab:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+}
+
+.ws-tab.is-active {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: rgba(124, 108, 240, 0.4);
+}
+
+/* ── Workspace manager sheet ────────────────────────── */
+.ws-manager-create {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.ws-manager-create .field {
+    margin-bottom: 0;
+    flex: 1;
+}
+
+.ws-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 14px;
+}
+
+.ws-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.ws-item-name {
+    font-size: 13px;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ws-item-tag {
+    font-size: 11px;
+    color: var(--text-faint);
+    flex-shrink: 0;
+}
+
+.ws-item-edit {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+}
+
+.ws-item-edit .field {
+    margin-bottom: 0;
+    flex: 1;
+    padding: 6px 10px;
+    font-size: 12.5px;
+}
+
+/* ── Card workspace badge ───────────────────────────── */
+.card-meta {
+    margin-top: 8px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.card-badge {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(124, 108, 240, 0.25);
+    border-radius: 99px;
+    padding: 2px 8px;
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
