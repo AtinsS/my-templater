@@ -44,9 +44,6 @@
       "contextMenus",
       "notifications",
       "storage"
-    ],
-    "host_permissions": [
-      "https://*/*"
     ]
   }
 }
